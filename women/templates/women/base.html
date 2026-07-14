@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Библиотека Узбекистана{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'women/css/library.css' %}">
+</head>
+<body>
+<div class="main-header">
+    <header class="main-header-top">
+        <div class="header">
+            <div class="header-left">
+                <aside class="header-left2">
+                    <img src="{% static 'women/images/globus.jpg' %}" alt="Логотип сайта" width="60" height="60">
+                    <p class="header-p">Обнародовать материалы</p>
+                </aside>
+                <div class="header-bottom">
+                    <input type="text" placeholder="Поиск...">
+                    <button>Искать</button>
+                </div>
+            </div>
+            <div class="menu-line">
+                <h1 class="index-title">БИБЛИОТЕКА Узбекистана</h1>
+                <menu class="menu-inner">
+                    <a href="{% url 'home' %}">Главная</a>
+                    <a href="{% url 'author' %}">Автор</a>
+                    <a href="{% url 'book' %}">Книга</a>
+                    <a href="{% url 'photo' %}">Фото</a>
+                    <a href="{% url 'daily' %}">Дневник</a>
+                </menu>
+            </div>
+            <aside class="uzb-gerb">
+                <img src="{% static 'women/images/gerb uzb.png' %}" alt="Герб Узбекистана" width="140" height="110">
+            </aside>
+        </div>
+        <hr style="color: blue">
+    </header>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</div>
+</body>
+</html>
