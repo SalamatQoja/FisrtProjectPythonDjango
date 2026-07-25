@@ -1,0 +1,35 @@
+{% extends "women/base.html" %}
+{% load static %}
+
+{% block title %}{{ genre.name }}{% endblock %}
+
+{% block content %}
+<div class="genre-page">
+    <div class="genre-into-title">
+        <h1>{{ genre.name }}</h1>
+        <p>{{ genre.description }}</p>
+    </div>
+    <div class="books-grid">
+        <h2 class="books-genre-title">Книги в жанре "{{ genre.name }}" ({{ books.count }})</h2>
+        <div class="books-list">
+            {% for book in books %}
+            <div class="book-card">
+                {% if book.image %}
+                <img src="{{ book.image.url }}" alt="{{ book.title }}" width="150">
+                {% endif %}
+                <h3><a href="{% url 'book_detail' book.slug %}">{{ book.title }}</a></h3>
+                <p>Авторы:
+                    {% for author in book.authors.all %}
+                    <a href="{% url 'author_detail' author.pk %}">{{ author }}</a>{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+                <p>Страниц: {{ book.pages }}</p>
+                <p>Год: {{ book.publication_year }}</p>
+            </div>
+            {% empty %}
+            <p>В этом жанре пока нет книг</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

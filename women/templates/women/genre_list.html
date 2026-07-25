@@ -1,0 +1,34 @@
+{% extends "women/base.html" %}
+{% load static %}
+
+{% block title %}Жанры{% endblock %}
+
+{% block content %}
+<div class="genres-page">
+    <div class="genres-title-item">
+        <img src="{% static 'women/images/genres.jpg' %}" alt="Логотип сайта" width="60" height="48">
+        <h1 class="genres-title">Все жанры</h1>
+    </div>
+    <div class="genres-grid">
+        {% for genre in genres %}
+        <div class="genre-card">
+            <a href="{% url 'genre_detail' genre.slug %}">
+                {% if genre.image %}
+                <img src="{{ genre.image.url }}" alt="{{ genre.name }}" class="genre-image">
+                {% else %}
+                <img src="{% static 'women/images/default-genre.jpg' %}" alt="{{ genre.name }}" class="genre-image">
+                {% endif %}
+                <h3 class="genres-name">{{ genre.name }}</h3>
+                <div class="img-side">
+                    <img src="{% static 'women/images/count.jpg' %}" alt="Логотип сайта" width="40"
+                         height="40">
+                    <p class="genres-count">{{ genre.books.count }} книга</p>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <p>Жанры не найдены</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

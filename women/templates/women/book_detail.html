@@ -1,0 +1,46 @@
+{% extends "women/base.html" %}
+{% load static %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="book-detail">
+    <div class="book-info">
+        <div class="book-cover">
+            {% if book.image %}
+            <img src="{{ book.image.url }}" alt="{{ book.title }}" width="250">
+            {% endif %}
+        </div>
+        <div class="book-data">
+            <div class="book-title-side">
+                <img src="{% static 'women/images/title.png' %}" alt="Логотип сайта" width="60"
+                     height="48">
+                <h1 class="book-title-color">{{ book.title }}</h1>
+            </div>
+            <hr>
+            <p><strong>Авторы:</strong>
+                {% for author in book.authors.all %}
+                <a href="{% url 'author_detail' author.pk %}">{{ author }}</a>{% if not forloop.last %}, {% endif %}
+                {% endfor %}
+            </p>
+
+            <p><strong>Жанр:</strong> <a href="{% url 'genre_detail' book.genre.slug %}">{{ book.genre.name }}</a></p>
+            <p><strong>Год издания:</strong> {{ book.publication_year }}</p>
+            <p><strong>Страниц:</strong> {{ book.pages }}</p>
+            <p><strong>Издательство:</strong> {{ book.publisher }}</p>
+            <div class="book-description">
+                <div class="book-pencil">
+                    <img src="{% static 'women/images/pencil.png' %}" alt="Логотип сайта" width="28"
+                         height="26">
+                    <h3>Описание</h3>
+                </div>
+                <p>{{ book.description }}</p>
+            </div>
+
+            {% if book.file_pdf %}
+            <a href="{{ book.file_pdf.url }}" download class="btn-download">Скачать PDF</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
