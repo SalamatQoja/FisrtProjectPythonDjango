@@ -1,0 +1,32 @@
+{% extends "women/base.html" %}
+{% load static %}
+{% block content %}
+<div class="container">
+    <div class="category-title">
+        <img src="{% static 'women/images/category3.png' %}" alt="Логотип сайта" width="100" height="70">
+        <h1>Категория: {{ category.name }}</h1>
+        {% if category.description %}
+        <p class="category-description">{{ category.description }}</p>
+        {% endif %}
+        <p class="category-book_count">Найдено книг: {{ books_count }}</p>
+    </div>
+    <div class="books-grid">
+        {% for book in books %}
+        <div class="book-card">
+            <a href="{{ book.get_absolute_url }}">
+                {% if book.image %}
+                <img src="{{ book.image.url }}" alt="{{ book.title }}">
+                {% endif %}
+                <h3>{{ book.title }}</h3>
+                <p class="authors">{{ book.display_authors }}</p>
+                <p class="year">{{ book.publication_year }}</p>
+            </a>
+        </div>
+        {% empty %}
+        <p>В этой категории пока нет книг</p>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'home' %}" class="back-link">← Назад к категориям</a>
+</div>
+{% endblock %}

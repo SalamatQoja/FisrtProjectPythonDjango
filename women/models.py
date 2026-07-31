@@ -1,6 +1,7 @@
 # from django.db import models
 
 from django.db import models
+from django.db.models.fields import CharField, TextField
 from django.urls import reverse
 
 
@@ -8,12 +9,7 @@ class Genre(models.Model):
     name = models.CharField('Название жанра', max_length=100)
     slug = models.SlugField('URL', max_length=100, unique=True, db_index=True)
     description = models.TextField('Описание', blank=True)
-    image = models.ImageField(
-        'Изображение жанра',
-        upload_to='genres/',
-        blank=True,
-        null=True
-    )
+    image = models.ImageField('Изображение жанра', upload_to='genres/', blank=True, null=True)
 
     def __str__(self):
         return self.name
@@ -27,9 +23,31 @@ class Genre(models.Model):
         ordering = ['name']
 
 
+class Category(models.Model):
+    name = models.CharField('Название категории', max_length=100)
+    slug = models.SlugField('URL', max_length=100, unique=True, db_index=True)
+    description = models.TextField('Описание категории', blank=True)
+    image = models.ImageField('Изображение категории', upload_to='categories/', blank=True, null=True)
+    created_at = models.DateTimeField('Создана', auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
+    def get_absolute_url(self):
+        return reverse('category_detail', kwargs={'slug': self.slug})
+
+    def get_books_count(self):
+        """Количество книг в категории"""
+        return self.books.count()
+
+    class Meta:
+        ordering = ['name']
+
+
 class Author(models.Model):
     first_name = models.CharField('Имя', max_length=100)
     last_name = models.CharField('Фамилия', max_length=100)
+    slug = models.SlugField('URL', max_length=200, unique=True, db_index=True)
     biography = models.TextField('Биография', blank=True)
     birth_date = models.DateField('Дата рождения', null=True, blank=True)
     photo = models.ImageField('Фото', upload_to='authors/', blank=True, null=True)
@@ -62,11 +80,8 @@ class Book(models.Model):
         verbose_name='Жанр',
         related_name='books'
     )
-    authors = models.ManyToManyField(
-        Author,
-        verbose_name='Авторы',
-        related_name='books'
-    )
+    categories = models.ManyToManyField(Category, verbose_name='Категории', related_name='books', blank=True)
+    authors = models.ManyToManyField(Author, verbose_name='Авторы', related_name='books')
 
     created_at = models.DateTimeField('Добавлено', auto_now_add=True)
     updated_at = models.DateTimeField('Обновлено', auto_now=True)
@@ -76,6 +91,11 @@ class Book(models.Model):
 
     def get_absolute_url(self):
         return reverse('book_detail', kwargs={'slug': self.slug})
+
+    def display_categories(self):
+        return ', '.join([cat.name for cat in self.categories.all()])
+
+    display_categories.short_description = 'Категории'
 
     def display_authors(self):
         return ', '.join([author.__str__() for author in self.authors.all()])

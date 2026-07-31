@@ -1,0 +1,23 @@
+{% extends "women/base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>Категории книг</h1>
+    <div class="categories-grid">
+        {% for category in categories %}
+        <div class="category-card">
+            <a href="{{ category.get_absolute_url }}">
+                {% if category.image %}
+                <img src="{{ category.image.url }}" alt="{{ category.name }}">
+                {% endif %}
+                <h2>{{ category.name }}</h2>
+                <p>{{ category.description|truncatewords:20 }}</p>
+                <span class="book-count">Книг: {{ category.books_count }}</span>
+            </a>
+        </div>
+        {% empty %}
+        <p>Категории не найдены</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

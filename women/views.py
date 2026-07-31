@@ -1,11 +1,12 @@
 from django.contrib import redirects
+from django.db.models import Count
 from django.http import HttpResponse, HttpResponseNotFound, HttpResponseRedirect, HttpResponsePermanentRedirect
 from django.shortcuts import render, redirect
 from django.template.defaultfilters import title
 from django.urls import reverse
 from django.template.loader import render_to_string
 from django.shortcuts import render, get_object_or_404
-from .models import Genre, Author, Book
+from .models import Genre, Author, Book, Category
 
 
 def index(request):
@@ -51,12 +52,12 @@ def genre_detail(request, slug):
     })
 
 
-def book_detail(request, slug):
-    book = get_object_or_404(Book, slug=slug)
-    return render(request, 'women/book_detail.html', {
-        'book': book,
-        'title': book.title
-    })
+# def book_detail(request, slug):
+#     book = get_object_or_404(Book, slug=slug)
+#     return render(request, 'women/book_detail.html', {
+#         'book': book,
+#         'title': book.title
+#     })
 
 
 def author_list(request):
@@ -69,12 +70,57 @@ def author_list(request):
 
 def author_detail(request, pk):
     author = get_object_or_404(Author, pk=pk)
-    books = Author.books.all()
+    books = author.books.all()
     return render(request, 'women/author_detail.html', {
         'author': author,
         'books': books,
         'title': f"{author.first_name} {author.last_name}"
     })
+
+
+def category_list(request):
+    categories = Category.objects.all().annotate(books_count=Count('books')).order_by('name')
+
+    return render(request, 'women/category_list.html', {
+        'categories': categories,
+        'title': 'Категории книг',
+    })
+
+
+def category_detail(request, slug):
+    category = get_object_or_404(Category, slug=slug)
+    books = category.books.all().order_by('title')
+    books_count = books.count()
+
+    return render(request, 'women/category_detail.html', {
+        'category': category,
+        'books': books,
+        'books_count': books_count,
+        'title': f'Категория: {category.name}'
+    })
+
+
+def book_detail(request, slug):
+    book = get_object_or_404(Book, slug=slug)
+    similar_books = Book.objects.filter(
+        categories__in=book.categories.all()
+    ).exclude(id=book.id).distinct()[:5]
+
+    return render(request, 'library/book_detail.html', {
+        'book': book,
+        'similar_books': similar_books,
+        'title': book.title
+    })
+
+
+# def category_list(request, slug):
+#     categories = get_object_or_404(Category, slug=slug)
+#     books = Category.books.all().order_by('title')
+#     return render(request, 'women/category_detail.html', {
+#         'categories': categories,
+#         'books': books,
+#         'title': f'Категорий:{categories.name}'
+#     })
 
 
 def photo(request):

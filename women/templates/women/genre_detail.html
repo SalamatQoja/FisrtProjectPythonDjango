@@ -18,6 +18,13 @@
                 <img src="{{ book.image.url }}" alt="{{ book.title }}" width="150">
                 {% endif %}
                 <h3><a href="{% url 'book_detail' book.slug %}">{{ book.title }}</a></h3>
+                <p>Категории:
+                    {% for category in book.categories.all %}
+                    <a href="{% url 'category_detail' category.slug %}" class="category-tag">
+                        {{ category.name }}
+                    </a>
+                    {% endfor %}
+                </p>
                 <p>Авторы:
                     {% for author in book.authors.all %}
                     <a href="{% url 'author_detail' author.pk %}">{{ author }}</a>{% if not forloop.last %}, {% endif %}

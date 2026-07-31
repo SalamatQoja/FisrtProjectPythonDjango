@@ -15,6 +15,7 @@ urlpatterns = [
     path('book/<slug:slug>/', views.book_detail, name='book_detail'),
     path('authors/', views.author_list, name='author_list'),
     path('author/<int:pk>/', views.author_detail, name='author_detail'),
+    path('category/<slug:slug>/', views.category_detail, name='category_detail')
     # path('cats/<int:cat_id>/',views.categories, name='cats_id'),
     # path('cats/<slug:cat_slug>/', views.categories_by_slug, name='cats'),
     # path('archive/<year4:year>/', views.archive, name='archive'),
