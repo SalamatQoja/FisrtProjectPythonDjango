@@ -1,5 +1,5 @@
 from django.contrib import redirects
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.http import HttpResponse, HttpResponseNotFound, HttpResponseRedirect, HttpResponsePermanentRedirect
 from django.shortcuts import render, redirect
 from django.template.defaultfilters import title
@@ -102,25 +102,33 @@ def category_detail(request, slug):
 
 def book_detail(request, slug):
     book = get_object_or_404(Book, slug=slug)
-    similar_books = Book.objects.filter(
-        categories__in=book.categories.all()
-    ).exclude(id=book.id).distinct()[:5]
+    similar_books = Book.objects.filter(categories__in=book.categories.all()).exclude(id=book.id).distinct()[:5]
 
-    return render(request, 'library/book_detail.html', {
+    return render(request, 'women/book_detail.html', {
         'book': book,
         'similar_books': similar_books,
         'title': book.title
     })
 
 
-# def category_list(request, slug):
-#     categories = get_object_or_404(Category, slug=slug)
-#     books = Category.books.all().order_by('title')
-#     return render(request, 'women/category_detail.html', {
-#         'categories': categories,
-#         'books': books,
-#         'title': f'Категорий:{categories.name}'
-#     })
+def book_search(request):
+    query = request.GET.get("q", "").strip()
+    books = Book.objects.none()
+
+    if query:
+        books = Book.objects.filter(
+            Q(title__icontains=query) |
+            Q(authors__first_name__icontains=query) |
+            Q(authors__last_name__icontains=query) |
+            Q(genre__name__icontains=query) |
+            Q(categories__name__icontains=query)
+        ).distinct()
+
+    return render(request, 'women/search_results.html', {
+        'query': query,
+        'books': books,
+        'title': f'Результаты поиска: {query}' if query else 'Поиск',
+    })
 
 
 def photo(request):
@@ -129,15 +137,6 @@ def photo(request):
 
 def daily(request):
     return render(request, "women/daily.html", {"title": "Дневники"})
-
-
-#
-# def archive(request, year):
-#     if year > 2023:
-#         uri = reverse("cats", args=("famous",))
-#         return HttpResponsePermanentRedirect(uri)
-#
-#     return HttpResponse(f"<h1>Архив по годам</h1><p>{year}</p> ")
 
 
 def page_not_found(request, exception):

@@ -56,10 +56,11 @@ p {
 
 input {
     width: 250px;
-    padding: 4px;
+    padding: 8px;
 }
 
 button {
+    padding: 10px 15px;
     background-color: #536ca1;
     color: white;
     border-radius: 5px;
@@ -86,7 +87,9 @@ img {
 }
 
 .header-p {
-    color: gray;
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #3d8085;
 }
 
 .menu-line {
@@ -728,10 +731,14 @@ aside {
 }
 
 .genre-into-title {
+    height: 70px;
     display: flex;
     flex-direction: row;
+    justify-content: space-between;
     align-items: center;
+    padding: 2px 30px 1px 1px;
     gap: 10px;
+    margin-bottom: 20px;
     text-align: center;
     border-bottom: dashed;
     border-bottom-color: #455b93;
@@ -749,7 +756,6 @@ aside {
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 17px;
-    padding: 1px 20px 10px;
 }
 
 .books-genre-title {
@@ -767,6 +773,13 @@ aside {
     padding: 25px;
     text-align: center;
     transition: transform 0.20s, box-shadow 0.10s;
+    overflow-y: auto; /* Вертикальный скролл */
+    overflow-x: hidden; /* Скрыть горизонтальный скролл */
+    -webkit-overflow-scrolling: touch; /* Плавный скролл на iOS */
+    max-height: 400px; /* Максимальная высота, при которой появится скролл */
+    touch-action: pan-y;
+    scroll-snap-align: start; /* Для горизонтального скролла */
+    flex-shrink: 0;
 }
 
 .book-info {
@@ -793,6 +806,7 @@ aside {
 }
 
 .book-description {
+    width: 1180px;
     display: flex;
     flex-direction: column;
 }
@@ -822,6 +836,12 @@ aside {
     margin: 0 auto;
 }
 
+.category-logo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
 .category-title {
     display: flex;
     flex-direction: row;
@@ -835,10 +855,41 @@ aside {
     padding-left: 30px;
 }
 
-.category-book_count{
+.category-book_count {
     padding: 10px 20px;
     background-color: #3e3b3b;
     color: white;
-    border-radius: 10px;
 }
 
+.found-book {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: white;
+    border: 1px solid #bbc4d3;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+
+.found-title {
+    font-size: 1.9em;
+}
+
+.found-p {
+    height: 20px;
+    padding: 10px 10px;
+    background-color: #56759c;
+    color: white;
+    margin-top: 30px;
+    border-radius: 10px;
+    margin-right: 30px;
+}
+
+
+.found-img {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 25px;
+}

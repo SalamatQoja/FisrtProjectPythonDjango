@@ -12,7 +12,7 @@
     <div class="genres-grid">
         {% for genre in genres %}
         <div class="genre-card">
-            <a href="{% url 'genre_detail' genre.slug %}">
+            <a href="{% url 'women:genre_detail' genre.slug %}">
                 {% if genre.image %}
                 <img src="{{ genre.image.url }}" alt="{{ genre.name }}" class="genre-image">
                 {% else %}

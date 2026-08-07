@@ -17,19 +17,21 @@
                     <p class="header-p">Обнародовать материалы</p>
                 </aside>
                 <div class="header-bottom">
-                    <input type="text" placeholder="Поиск...">
-                    <button>Искать</button>
+                    <form method="get" action="{% url 'women:book_search' %}">
+                        <input type="text" name="q" placeholder="Поиск книги...">
+                        <button>Искать</button>
+                    </form>
                 </div>
             </div>
             <div class="menu-line">
                 <h1 class="index-title">БИБЛИОТЕКА Узбекистана</h1>
                 <menu class="menu-inner">
-                    <a href="{% url 'home' %}">Главная</a>
-                    <a href="{% url 'author' %}">Автор</a>
-                    <a href="{% url 'book' %}">Книга</a>
-                    <a href="{% url 'genre_list' %}">Жанры</a>
-                    <a href="{% url 'photo' %}">Фото</a>
-                    <a href="{% url 'daily' %}">Дневник</a>
+                    <a href="{% url 'women:home' %}">Главная</a>
+                    <a href="{% url 'women:author' %}">Автор</a>
+                    <a href="{% url 'women:book' %}">Книга</a>
+                    <a href="{% url 'women:genre_list' %}">Жанры</a>
+                    <a href="{% url 'women:photo' %}">Фото</a>
+                    <a href="{% url 'women:daily' %}">Дневник</a>
                 </menu>
             </div>
             <aside class="uzb-gerb">

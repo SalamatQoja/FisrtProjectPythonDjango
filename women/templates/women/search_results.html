@@ -1,0 +1,36 @@
+{% extends "women/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="found-book">
+        <div class="found-img">
+            <img src="{% static 'women/images/search.png' %}" alt="Логотип сайта" width="50"
+                 height="36">
+            <h1 class="found-title">Поиск книгы</h1>
+        </div>
+        {% if query %}
+        <p class="found-p">Найдено книг: {{ books.count }} по запросу «{{ query }}»</p>
+    </div>
+    <div class="books-grid">
+        {% for book in books %}
+        <div class="book-card">
+            <a href="{% url 'women:book_detail' book.slug %}">
+                {% if book.image %}
+                <img src="{{ book.image.url }}" alt="{{ book.title }}" width="150">
+                {% endif %}
+                <h3>{{ book.title }}</h3>
+                <p>Авторы: {{ book.display_authors }}</p>
+                <p>Жанр: {{ book.genre.name }}</p>
+                <p>Категории: {{ book.display_categories }}</p>
+            </a>
+        </div>
+        {% empty %}
+        <p>Ничего не найдено. Попробуйте другой запрос.</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

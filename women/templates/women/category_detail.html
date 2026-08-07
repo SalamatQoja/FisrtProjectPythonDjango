@@ -3,8 +3,10 @@
 {% block content %}
 <div class="container">
     <div class="category-title">
-        <img src="{% static 'women/images/category3.png' %}" alt="Логотип сайта" width="100" height="70">
-        <h1>Категория: {{ category.name }}</h1>
+        <div class="category-logo">
+            <img src="{% static 'women/images/category3.png' %}" alt="Логотип сайта" width="100" height="70">
+            <h1>Категория: {{ category.name }}</h1>
+        </div>
         {% if category.description %}
         <p class="category-description">{{ category.description }}</p>
         {% endif %}
@@ -13,7 +15,7 @@
     <div class="books-grid">
         {% for book in books %}
         <div class="book-card">
-            <a href="{{ book.get_absolute_url }}">
+            <a href="{{ 'book.get_absolute_url' }}">
                 {% if book.image %}
                 <img src="{{ book.image.url }}" alt="{{ book.title }}">
                 {% endif %}
@@ -27,6 +29,6 @@
         {% endfor %}
     </div>
 
-    <a href="{% url 'home' %}" class="back-link">← Назад к категориям</a>
+    <a href="{% url 'women:home' %}" class="back-link">← Назад к категориям</a>
 </div>
 {% endblock %}

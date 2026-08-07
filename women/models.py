@@ -74,12 +74,7 @@ class Book(models.Model):
     image = models.ImageField('Обложка', upload_to='books/', blank=True, null=True)
     # file_pdf = models.FileField('PDF файл', upload_to='books/pdfs/', blank=True, null=True)
 
-    genre = models.ForeignKey(
-        Genre,
-        on_delete=models.PROTECT,
-        verbose_name='Жанр',
-        related_name='books'
-    )
+    genre = models.ForeignKey(Genre, on_delete=models.PROTECT, verbose_name='Жанр', related_name='books')
     categories = models.ManyToManyField(Category, verbose_name='Категории', related_name='books', blank=True)
     authors = models.ManyToManyField(Author, verbose_name='Авторы', related_name='books')
 

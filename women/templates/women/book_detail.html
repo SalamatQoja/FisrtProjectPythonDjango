@@ -20,11 +20,11 @@
             <hr>
             <p><strong>Авторы:</strong>
                 {% for author in book.authors.all %}
-                <a href="{% url 'author_detail' author.pk %}">{{ author }}</a>{% if not forloop.last %}, {% endif %}
+                <a href="{% url 'women:author_detail' author.pk %}">{{ author }}</a>{% if not forloop.last %}, {% endif %}
                 {% endfor %}
             </p>
 
-            <p><strong>Жанр:</strong> <a href="{% url 'genre_detail' book.genre.slug %}">{{ book.genre.name }}</a></p>
+            <p><strong>Жанр:</strong> <a href="{% url 'women:genre_detail' book.genre.slug %}">{{ book.genre.name }}</a></p>
             <p><strong>Год издания:</strong> {{ book.publication_year }}</p>
             <p><strong>Страниц:</strong> {{ book.pages }}</p>
             <p><strong>Издательство:</strong> {{ book.publisher }}</p>
