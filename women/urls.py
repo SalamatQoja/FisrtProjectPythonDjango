@@ -20,3 +20,4 @@ urlpatterns = [
     path('category/<slug:slug>/', views.category_detail, name='category_detail'),
     path('search/',views.book_search, name='book_search'),
 ]
+

@@ -5,6 +5,7 @@ from django.shortcuts import render, redirect
 from django.template.defaultfilters import title
 from django.urls import reverse
 from django.template.loader import render_to_string
+from django.views import generic
 from django.shortcuts import render, get_object_or_404
 from .models import Genre, Author, Book, Category
 

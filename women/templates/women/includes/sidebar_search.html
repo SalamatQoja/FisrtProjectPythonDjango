@@ -1,0 +1,32 @@
+{% load static %}
+<aside class="genres-search-side">
+    <div class="sidebar-categories">
+        <h3>Категории</h3>
+        {% if sidebar_categories %}
+        <ul>
+            {% for category in sidebar_categories %}
+            <li>
+                <a href="{% url 'women:category_detail' category.slug %}">{{ category.name }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>Категории не найдены</p>
+        {% endif %}
+    </div>
+
+    <div class="sidebar-authors">
+        <h3>Авторы</h3>
+        {% if sidebar_authors %}
+        <ul>
+            {% for author in sidebar_authors %}
+            <li>
+                <a href="{% url 'women:author_detail' author.pk %}">{{ author.first_name }} {{ author.last_name }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>Авторы не найдены</p>
+        {% endif %}
+    </div>
+</aside>
