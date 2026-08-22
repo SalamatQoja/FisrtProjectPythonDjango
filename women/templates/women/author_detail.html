@@ -10,20 +10,14 @@
         <div class="author-detail">
             <div class="author-photo">
                 {% if author.photo %}
-                <img src="{{ author.photo.url }}" alt="{{ author.first_name }} {{ author.last_name }}" width="200">
-                {% else %}
-                <img src="{% static 'women/images/author-photos/rey.jpg' %}"
-                     alt="{{ author.first_name }} {{ author.last_name }}" width="200">
+                <img src="{{ author.photo.url }}" alt="{{ author.first_name }} {{ author.last_name }}" class="author-photo-img">
                 {% endif %}
             </div>
-
             <div class="author-info">
                 <h1 class="author-info2">{{ author.first_name }} {{ author.last_name }}</h1>
-
                 {% if author.birth_date %}
                 <p><strong>Дата рождения:</strong> {{ author.birth_date|date:"d.m.Y" }}</p>
                 {% endif %}
-
                 {% if author.biography %}
                 <div class="author-biography">
                     <h3 class="author-biography">Биография</h3>
@@ -32,15 +26,14 @@
                 {% endif %}
             </div>
         </div>
-
         <div class="author-books">
             <h2 class="author-book-count">Книги автора ({{ books.count }})</h2>
-            <div class="books-grid">
+            <div class="author-books-grid">
                 {% for book in books %}
-                <div class="book-card">
+                <div class="author-book-card">
                     <a href="{% url 'women:book_detail' book.slug %}">
                         {% if book.image %}
-                        <img src="{{ book.image.url }}" alt="{{ book.title }}" width="150">
+                        <img src="{{ book.image.url }}" alt="{{ book.title }}" class="author-book-image">
                         {% endif %}
                         <h3>{{ book.title }}</h3>
                         <p>Жанр: {{ book.genre.name }}</p>

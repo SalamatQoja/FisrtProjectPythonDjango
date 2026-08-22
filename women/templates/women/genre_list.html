@@ -17,15 +17,18 @@
             <div class="genre-card">
                 <a href="{% url 'women:genre_detail' genre.slug %}">
                     {% if genre.image %}
-                    <img src="{{ genre.image.url }}" alt="{{ genre.name }}" class="genre-image">
+                    <img src="{{ genre.image.url }}" alt="{{ genre.name }}" class="genre-images">
                     {% else %}
-                    <img src="{% static 'women/images/default-genre.jpg' %}" alt="{{ genre.name }}" class="genre-image">
+                    <img src="{% static 'women/images/default-genre.jpg' %}" alt="{{ genre.name }}">
                     {% endif %}
-                    <h3 class="genres-name">{{ genre.name }}</h3>
+                    <div class="genres-name-star">
+                        <h3 class="genres-name">{{ genre.name }}</h3>
+                        <img src="{% static 'women/images/layks-star.jpg' %}" alt="Логотип сайта" width="140">
+                    </div>
                     <div class="img-side">
                         <img src="{% static 'women/images/count.jpg' %}" alt="Логотип сайта" width="40"
                              height="40">
-                        <p class="genres-count">{{ genre.books.count }} книга</p>
+                        <p class="genres-count">{{ genre.book.count }} книга</p>
                     </div>
                 </a>
             </div>

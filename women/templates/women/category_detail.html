@@ -14,12 +14,12 @@
             {% endif %}
             <p class="category-book_count">Найдено книг: {{ books_count }}</p>
         </div>
-        <div class="books-grid">
+        <div class="categories-books-grid">
             {% for book in books %}
-            <div class="book-card">
+            <div class="categories-book-card">
                 <a href="{{ 'book.get_absolute_url' }}">
                     {% if book.image %}
-                    <img src="{{ book.image.url }}" alt="{{ book.title }}">
+                    <img src="{{ book.image.url }}" alt="{{ book.title }}" class="categories-book-image">
                     {% endif %}
                     <h3>{{ book.title }}</h3>
                     <p class="authors">{{ book.display_authors }}</p>

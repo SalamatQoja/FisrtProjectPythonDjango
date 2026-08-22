@@ -56,7 +56,7 @@ class Author(models.Model):
         return f"{self.first_name} {self.last_name}"
 
     def get_absolute_url(self):
-        return reverse('author_detail', kwargs={'pk': self.pk})
+        return reverse('women:author_detail', kwargs={'pk': self.pk})
 
     class Meta:
         verbose_name = 'Автор'

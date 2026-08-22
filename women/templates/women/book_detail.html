@@ -5,10 +5,11 @@
 
 {% block content %}
 <div class="book-detail">
+    {% include "women/includes/sidebar_search.html" %}
     <div class="book-info">
         <div class="book-cover">
             {% if book.image %}
-            <img src="{{ book.image.url }}" alt="{{ book.title }}" width="250">
+            <img src="{{ book.image.url }}" alt="{{ book.title }}" class="book-into-image">
             {% endif %}
         </div>
         <div class="book-data">
@@ -17,14 +18,14 @@
                      height="48">
                 <h1 class="book-title-color">{{ book.title }}</h1>
             </div>
-            <hr>
+            <hr style="width: 947px; margin-left: -2px">
             <p><strong>Авторы:</strong>
                 {% for author in book.authors.all %}
                 <a href="{% url 'women:author_detail' author.pk %}">{{ author }}</a>{% if not forloop.last %}, {% endif %}
                 {% endfor %}
             </p>
-
-            <p><strong>Жанр:</strong> <a href="{% url 'women:genre_detail' book.genre.slug %}">{{ book.genre.name }}</a></p>
+            <p><strong>Жанр:</strong> <a href="{% url 'women:genre_detail' book.genre.slug %}">{{ book.genre.name }}</a>
+            </p>
             <p><strong>Год издания:</strong> {{ book.publication_year }}</p>
             <p><strong>Страниц:</strong> {{ book.pages }}</p>
             <p><strong>Издательство:</strong> {{ book.publisher }}</p>
@@ -32,7 +33,7 @@
                 <div class="book-pencil">
                     <img src="{% static 'women/images/pencil.png' %}" alt="Логотип сайта" width="28"
                          height="26">
-                    <h3>Описание</h3>
+                    <h3 class="book-descr-title">Описание</h3>
                 </div>
                 <p>{{ book.description }}</p>
             </div>

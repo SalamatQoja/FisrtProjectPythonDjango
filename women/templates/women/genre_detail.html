@@ -17,19 +17,12 @@
                 {% for book in books %}
                 <div class="book-card">
                     {% if book.image %}
-                    <img src="{{ book.image.url }}" alt="{{ book.title }}" width="150">
+                    <img src="{{ book.image.url }}" alt="{{ book.title }}" class="book-image">
                     {% endif %}
                     <h3><a href="{% url 'women:book_detail' book.slug %}">{{ book.title }}</a></h3>
-                    <p>Категории:
-                        {% for category in book.categories.all %}
-                        <a href="{% url 'women:category_detail' category.slug %}" class="category-tag">
-                            {{ category.name }}
-                        </a>
-                        {% endfor %}
-                    </p>
                     <p>Авторы:
                         {% for author in book.authors.all %}
-                        <a href="{% url 'women:author_detail' author.pk %}">{{ author }}</a>{% if not forloop.last %},
+                        <a href="{% url 'women:author_detail' author.pk %}">{{ author }}</a>{% if not forloop.lastname %},
                         {% endif %}
                         {% endfor %}
                     </p>

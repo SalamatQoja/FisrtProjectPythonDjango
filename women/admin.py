@@ -12,16 +12,22 @@ class GenreAdmin(admin.ModelAdmin):
     readonly_fields = ['image_preview']
     fields = ['name', 'slug', 'description', 'image', 'image_preview']
 
+    # def image_preview(self, obj):
+    #     # obj.image — это ImageFieldFile; пустая строка/отсутствие файла = falsy
+    #
+    #     return format_html(
+    #         '<span style="color: #999;">Нет изображения</span>'
+    #     )
+    #
+    # image_preview.short_description = 'Превью'
+
     def image_preview(self, obj):
-        # obj.image — это ImageFieldFile; пустая строка/отсутствие файла = falsy
         if obj.image:
             return format_html(
                 '<img src="{}" style="max-height: 80px; border-radius: 6px;" />',
                 obj.image.url
             )
-        return format_html(
-            '<span style="color: #999;">Нет изображения</span>'
-        )
+        return format_html('<span style="color: #999;">{}</span>', 'Нет изображения')
 
     image_preview.short_description = 'Превью'
 
@@ -57,8 +63,23 @@ class BookAdmin(admin.ModelAdmin):
     filter_horizontal = ['authors', 'categories']
     readonly_fields = ['image_preview']
 
+    # def display_authors(self, obj):
+    #     return ', '.join([a.name for a in obj.authors.all()])
+    #
+    # display_authors.short_description = 'Авторы'
+    #
+    # def image_preview(self, obj):
+    #     if obj.image:
+    #         return format_html(
+    #             '<img src="{}" style="max-height: 80px; border-radius: 6px;" />',
+    #             obj.image.url
+    #         )
+    #     return format_html('<span style="color: #999;">{}</span>', 'Нет обложки')
+    #
+    # image_preview.short_description = 'Обложка'
+
     def display_authors(self, obj):
-        return ', '.join([a.name for a in obj.authors.all()])
+        return ', '.join([str(a) for a in obj.authors.all()])
 
     display_authors.short_description = 'Авторы'
 

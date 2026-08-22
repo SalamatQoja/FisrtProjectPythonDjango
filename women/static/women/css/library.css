@@ -260,9 +260,9 @@ aside {
     margin: 0 auto;
 }
 
-.author-main{
+.author-main {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     gap: 20px;
 }
 
@@ -286,18 +286,20 @@ aside {
 
 
 .author-detail {
+    background-color: white;
     display: flex;
     flex-direction: row;
-}
-
-.author-photo {
-    width: 330px;
-    background-color: white;
     border: 1px solid #c6c6e4;
     border-radius: 7px;
-
 }
 
+.author-photo img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 0;
+    display: block;
+}
 
 .author-info {
     display: flex;
@@ -386,6 +388,34 @@ aside {
     /*flex-direction: column;*/
 }
 
+.author-books-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 17px;
+    background-color: white;
+    border: 1px solid #bbc4d3;
+    border-radius: 10px;
+    padding: 25px 30px 20px;
+}
+
+.author-book-card {
+    width: 180px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+}
+
+.author-book-image {
+    width: 180px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 0;
+    display: block;
+}
 
 .book {
     width: 1230px;
@@ -471,15 +501,20 @@ aside {
 }
 
 
-.book-main{
+.book-main {
     display: flex;
     flex-direction: row;
     gap: 10px;
 }
 
+.book-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
 .book-row {
     width: 1230px;
-    /*height: 65px;*/
     margin: 0 auto;
     margin-top: 20px;
     background-color: white;
@@ -534,7 +569,6 @@ aside {
     flex-direction: row;
     justify-content: space-between;
     margin: 0 auto;
-    /*margin-top: 20px;*/
     background-color: white;
     border: 1px solid #c6c6e4;
     border-radius: 7px;
@@ -729,25 +763,21 @@ aside {
 }
 
 .genres-main {
+    width: 1230px;
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     gap: 10px;
+    margin: 0 auto;
 }
 
-.genres-side{
+.genres-side {
     display: flex;
-    flex-direction: row;
-    gap: 5px;
-}
-
-.genres-page {
-    max-width: 1030px;
-    margin-left: 30px;
+    flex-direction: column;
+    gap: 20px;
 }
 
 
 .genres-title-item {
-    width: 1250px;
     height: 80px;
     display: flex;
     flex-direction: row;
@@ -764,20 +794,47 @@ aside {
     color: #455b93;
 }
 
+.genre-images {
+    width: 255px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 0;
+    display: block;
+}
+
 .genres-grid {
-    width: 1230px;
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
+    gap: 10px;
+}
+
+.genre-card {
+    width: 280px;
+    display: flex;
+    flex-direction: row;
     padding: 20px 20px 20px 20px;
     background-color: white;
     border: 1px solid #bbc4d3;
     border-radius: 10px;
 }
 
+.genre-card:hover {
+    transform: translateY(-7.5px);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+
+.genres-name-star {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
 .img-side {
     display: flex;
     flex-direction: row;
+    margin-top: -47px;
 }
 
 .detective-img {
@@ -808,18 +865,13 @@ aside {
     border-bottom-color: #455b93;
 }
 
-.books-grid {
-    display: flex;
-    flex-direction: column;
-}
-
 
 .books-list {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 17px;
+    gap: 15px;
+    padding: 2px 20px 20px;
 }
 
 .books-genre-title {
@@ -830,24 +882,23 @@ aside {
 }
 
 .book-card {
-    width: 320px;
+    width: 244px;
     background: white;
     border-radius: 15px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    padding: 25px;
+    padding: 20px;
     text-align: center;
-    transition: transform 0.20s, box-shadow 0.10s;
-    overflow-y: auto; /* Вертикальный скролл */
-    overflow-x: hidden; /* Скрыть горизонтальный скролл */
-    -webkit-overflow-scrolling: touch; /* Плавный скролл на iOS */
-    max-height: 400px; /* Максимальная высота, при которой появится скролл */
-    touch-action: pan-y;
-    scroll-snap-align: start; /* Для горизонтального скролла */
-    flex-shrink: 0;
+}
+
+.book-card:hover {
+    transform: translateY(-7.5px);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.25);
 }
 
 .book-info {
     width: 1230px;
+    display: flex;
+    flex-direction: row;
     background-color: white;
     margin: 0 auto;
     border: 1px solid #bbc4d3;
@@ -870,9 +921,29 @@ aside {
 }
 
 .book-description {
-    width: 1180px;
+    width: 960px;
     display: flex;
     flex-direction: column;
+}
+
+.book-descr-title {
+    border-bottom-style: dashed;
+}
+
+.book-image {
+    width: 225px;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 0;
+    display: block;
+}
+
+.book-into-image {
+    width: 235px;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 0;
+    display: block;
 }
 
 
@@ -883,27 +954,43 @@ aside {
     gap: 5px;
 }
 
-.books-grid {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 17px;
-    background-color: white;
-    border: 1px solid #bbc4d3;
-    border-radius: 10px;
-    padding: 25px 30px 20px;
-}
-
 .container {
     width: 1230px;
     margin: 0 auto;
 }
 
-.category-main{
+.category-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.categories-books-grid {
     display: flex;
     flex-direction: row;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 13px;
+    background-color: white;
+    padding: 20px 20px;
+    border: 1px solid #bbc4d3;
+    border-radius: 10px;
+}
+
+.categories-book-card {
+    width: 186px;
+    height: 280px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+}
+
+.categories-book-image {
+    width: 185px;
+    height: 160px;
+    border-radius: 0;
+    display: block;
 }
 
 .category-logo {
@@ -966,10 +1053,24 @@ aside {
 
 
 .genres-search-side {
-    width: 220px;
-    background-color: white;
-    border: 1px solid #bbc4d3;
+    width: 1230px;
+    background-color: #f3f4f6;
+    margin: 0 auto;
+    border: 1px solid #d5dbe9;
     border-radius: 10px;
-    margin-left: 30px;
-    padding-left: 20px;
+}
+
+.search-inner {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    padding-left: 30px;
+}
+
+.search-title {
+    color: #575353;
+}
+
+select {
+    padding: 5px;
 }
